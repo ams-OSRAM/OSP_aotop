@@ -38,7 +38,7 @@ Some of those merged binaries are also published as assets with a release.
 
   ![USB DBG](USB-DBG.jpg)
 
-  Using the port labeled "DBG" would require installation of the driver 
+  Using the port labeled "CMD" would require installation of the driver 
   for the CP2102N (the USB to serial bridge used on the ESP32-S3-DevKitC-1).
   Find that driver at [Silabs](https://www.silabs.com/interface/usb-bridges/usbxpress/device.cp2102n-gqfn28).
 

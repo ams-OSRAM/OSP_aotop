@@ -154,10 +154,13 @@ on the OSP32 board with the _aolibs_.
    Then repeats.
 
 
-## Maximalist example
+## Maximalist examples
+
+### SAIDbasic
 
 The biggest example in the _aolibs_ is the the full fledged demo 
-`aotop\examples\saidbasic`. It runs on the OSP32 board with SAIDbasic 
+[`aotop\examples\saidbasic`](https://github.com/ams-OSRAM/OSP_aotop/tree/main/examples/saidbasic). 
+It runs on the OSP32 board with SAIDbasic 
 connected to it (either in Loop or in Bidir).
 
 The demo has several so-called "apps" integrated: running LED, 
@@ -166,6 +169,20 @@ pressing a button, and showing the effect of dithering.
 
 Use the A button to select app after app.
 There is a small [user manual](extras/manuals/saidbasic.pdf)
+available for the saidbasic demo.
+
+
+### SAIDdemo
+
+If you have the SAIDsense board, you could also try 
+[`aotop\examples\saiddemo`](https://github.com/ams-OSRAM/OSP_aotop/tree/main/examples/saiddemo). 
+The demo should run on the OSP32 board, connected to the SAIDsense board. 
+Either have a terminator in the SAIDsense OUT connector, or have a cable from 
+the SAIDsense OUT to the OSP32 IN connector. 
+
+The demo has several so-called "apps" integrated: running LED, 
+sensors, and country flags. Use the A button to select app after app.
+There is a small [user manual](extras/manuals/saiddemo.pdf)
 available for the saidbasic demo.
 
 
@@ -350,8 +367,8 @@ There are several sources of documentation:
 In general, take the latest greatest of all components. If there are 
 problems, these are the versions the _aolib_ developers used and tested.
 
-- Arduino IDE 2.3.10.
-- Board manager "esp32 by Espressif Systems" 3.3.10.
+- Arduino IDE 2.3.11.
+- Board manager "esp32 by Espressif Systems" 3.3.12.
 - No external libraries are used.
 - As PCB the OSP32 v11, SAIDbasic v7, SAIDsense v5, and SAIDlooker v3.   
   Some SAIDs on the older boards are the v1.0 engineering samples 

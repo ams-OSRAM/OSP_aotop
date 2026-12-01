@@ -87,10 +87,6 @@ This section links to various resources.
   - LEDs in the EVK
     - Top looker [E3323](https://ams-osram.com/products/leds/multi-color-leds/osram-osire-e3323-krtbdwlm31-32) product page (automotive ambient RGB);
     - Side looker [E5515](https://ams-osram.com/products/leds/multi-color-leds/osram-osire-e5515-krtbaelps1-32) product page (automotive interior RGB).
-  - Sensors in the EVK
-    - Temperature sensor [AS6212](https://ams-osram.com/products/sensor-solutions/temperature-sensors/ams-as621x-temperature-sensors) product page (high accuracy digital I2C sensor);
-    - Light sensor [SFH5721](https://ams-osram.com/products/sensor-solutions/ambient-light-color-spectral-proximity-sensors/osram-chip-led-sfh-5721) product page (ambient light and infrared I2C sensor);
-    - Position sensor [AS5600](https://ams-osram.com/products/sensor-solutions/position-sensors/ams-as5600-position-sensor) product page (digital magnetic rotary position sensor).
 
 - [Arduino OSP evaluation kit](https://ams-osram.com/products/boards-kits-accessories/kits/ams-as1163-qf-evm-kt-osp-evaluation-kit)
   contains several boards, here are the (latest) [schematics](extras/schematics):
@@ -128,11 +124,12 @@ The landing page for the _aolibs_ is on
 ## Introduction
 
 Library _aotop_ is at the top of the dependency graph.
-It contains no (library) code; but it serves several other functions.
+It contains no (library) code; but it serves several other purposes.
 - It contains top-level sketches for advanced demos 
   (using the Arduino IDE examples mechanism).
-  See next section for an overview.
-- It is made dependent on all Open System Protocol libraries (aolibs),
+  See section [Examples](#examples) for an overview.
+- It is made dependent (in [library.properties](library.properties)) 
+  on all Open System Protocol libraries (aolibs),
   so installing _aotop_ via the Arduino IDE will install all other 
   libraries as well.
 - It is the "landing" place for the Open System Protocol software,
@@ -152,8 +149,13 @@ You can find them in the Arduino IDE via
 - **saiddemo** ([source](examples/saiddemo))  
   This is an official application (centered around the SAIDsense board). 
   This demo contains three apps: running LED, sensor visualization, 
-  and selected country flags by pressing a button.
+  and selecting country flags by pressing a button.
   It comes with a [user manual](extras/manuals/saiddemo.pdf).
+
+- **saiddemotouch** ([source](examples/saiddemotouch))  
+  This demo is `saiddemo` with one app added: saidtouch.
+  It contains four apps: running LED, sensor visualization, optical force sensing and proximity,
+  and selecting country flags by pressing a button.
 
 - **saidbasic** ([source](examples/saidbasic))  
   This is an official application (centered around the SAIDbasic board). 
@@ -163,7 +165,7 @@ You can find them in the Arduino IDE via
 
 - **osplink** ([source](examples/osplink))  
   This is another official application. 
-  It allows the PC (with a terminal like the Arduino Serial 
+  It allows a PC (with a terminal program like the Arduino Serial 
   Monitor) to send and receive OSP telegrams, using serial-over-USB. 
   There is  [documentation](https://github.com/ams-OSRAM/OSP_aocmd?tab=readme-ov-file#example-commands)
   on using the command interpreter.
@@ -174,7 +176,7 @@ You can find them in the Arduino IDE via
 - **ospprobe** ([source](examples/ospprobe))  
   This firmware is not for OSP32, but for a dedicated board "OSPprobe"
   (ESP32S3, OLED, levelshifter, buttons, leds, 2×ERNI).
-  It implements and OSP telegram probe (network snooper, sniffer).
+  It implements and OSP telegram probe also known as a _network sniffer_.
 
 - **evktester** ([source](examples/evktester))  
   This application helps in testing the hardware components in the EVK.
@@ -201,6 +203,14 @@ which identifies the version of this "library".
 
 
 ## Version history _aotop_
+
+- **2026 December 1, 0.8.0**
+  - Added SAIDtouch board schematics and example `saiddemotouch.ino`.
+  - Fixed line endings in `evktester.ino`, `ospprobe\manc.cpp`, `ospprobe\manc.h`.
+  - Switched to latest Arduino IDE (2.3.11) and the latest  ESP32 board package (3.3.12).
+  - Improved OSPprobe documentation.
+  - Added link to SAIDdemo in getting started.
+  - Removed links to sensors.
 
 - **2026 June 24, 0.7.0**
   - The evktester now has walking LEDs for the 7 segment display and timeout reset after user action.

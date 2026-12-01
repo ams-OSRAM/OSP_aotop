@@ -41,7 +41,7 @@ Version differences (not exhaustive)
   For example see [aospi_mcua](https://github.com/ams-OSRAM/OSP_aospi/tree/main/examples/aospi_mcua).
 
 - Version 1.0 and 1.1 use a different numbering scheme for the inputs ("channels") of the ADC.
-  For example see [aoosp_adcpot](https://github.com/ams-OSRAM/OSP_aoosp/tree/main/examples/aoosp_adcpot).
-  
+  For example see [aoosp_adcpot](https://github.com/ams-OSRAM/OSP_aoosp/blob/main/examples/aoosp_adcpot/aoosp_adcpot.ino#L90).
+
 
 (end)

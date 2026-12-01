@@ -52,21 +52,21 @@ This section contains technical implementation notes of OSPprobe. Feel free to s
 OSPprobe uses an ESP32S3 as capturing device. 
 The ESP has two cores, which communicate via 
 two queues that pass around telegrams. Core 0 together with the ESP's RMT 
-hardware block captures the telegrams. Core 1 decodes them (Manchester) and 
+hardware block _captures_ the telegrams. Core 1 _decodes_ them (Manchester) and 
 either displays them on the attached OLED, or it uses the ESP's CDC hardware 
 block to send the decoded telegrams over USB to the PC. Native CDC achieves 
-higher throughput than an external USB-to-Serial chip.
+higher throughput than the external USB-to-Serial chip.
 
 ![OSPprobe block diagram](extras/OSPprobe-blocks.drawio.png)
 
 Optionally a PC is connected. On the PC a network analyzer like 
-Wireshark could run. A network analyzer needs three components: a 
+Wireshark could run. Wireshark needs three components: a 
 capture utility (an "extcap" in Wireshark lingo), a telegram dissector
 (with knowledge of the telegram fields and the meaning of the bit patterns) and 
 a profile (which fields to show for each telegram type, how to filter and/or 
 color them).
 
-Timing is critical. The diagram below shows a trace of 
+Timing is critical. The images below show a trace of 
 high speed repetitions of _setpmwchn_.
 The first image, which is a zoom-in of the second image, 
 shows how a bus load is computed:
@@ -90,8 +90,9 @@ All this work takes 9 µs, executed after the 8 µs latency for the interrupt.
 > If inter telegram gap is shorter than 17 µs, 
 > OSPprobe can not arm the RMT block in time and the next telegram is missed.
 
-Capturing is done on Core0.
-In the second image we also see that Core1 of the ESP32 is loaded high.
+Capturing is done on Core 0.
+In the second image related to high speed repetitions of _setpmwchn_
+we also see that Core 1 of the ESP32 is loaded high (purple).
 This is mainly due to Manchester decoding, but time is also spend on reporting.
 
 ![Timing (TX)](extras/timing-tx.png)
@@ -281,7 +282,7 @@ Therefore CDC mode must be enabled in the Tools menu.
 
 ![Enable CDC](extras/Arduino-CDCenabled.png)
 
-If this is enabled, this message is visible over USB when OSPprobe is 
+If CDC is enabled, the following startup message is visible over USB when OSPprobe is 
 connected to a PC and a terminal is open for its USB port. Since 
 this is CDC (virtual serial) the baud rate is not relevant.
 
@@ -329,9 +330,9 @@ number of (micro)seconds the bus is busy per elapsed (micro)second.
 The bus is busy when telegram bits are present; but also an 
 idle-gap of 8 µs per telegram is accounted as busy. 
 
-OSPload assigns a sequence number (stepping integer) to every 
+OSPprobe assigns a sequence number (a stepping integer) to every 
 _captured_ telegram. When a telegram is captured but there is a 
-queue overflow or decoding fails it still gets a fresh sequence number.
+queue overflow or decoding fails new telegrams still gets a fresh sequence number.
 The TX and RX lines have independent sequence numbers.
 
 The Load screen shows the TX and RX sequence number; the TX sequence number is 
@@ -346,9 +347,9 @@ Pressing the NEXT button has no effect in the Load mode.
 
 In the Statistics mode, the OLED shows the error statistics for 
 the TX line (on the left) and the RX line (on the right). For both 
-lines the OLED shows the number of _missed_ telegrams (jumps in the 
-sequence number) and the number of Manchester _decoding errors_. 
-Used labels are `tm`, `td`, `rm`, `rd`. 
+lines the OLED shows the number of _missed_ telegrams (i.e. jumps in the 
+sequence number) in the top row and the number of Manchester _decoding errors_
+in the bottom row. Used labels are `tm`, `td`, `rm`, `rd`. 
 Pressing the ZERO button zeros all four fields. 
 Pressing the NEXT button has no effect in the Statistics mode.
 
@@ -358,7 +359,7 @@ Pressing the NEXT button has no effect in the Statistics mode.
 ### Telegrams mode 
 
 In the Telegrams mode OSPprobe stores up to 30 captured telegrams. 
-The can be viewed on the OLED screen. The ZERO buttons clears the list, 
+They can be viewed on the OLED screen. The ZERO buttons clears the list, 
 but it will be filled with new telegrams once they are captured. 
 The list is made up of 6 pages as indicated by the scroll bar on the right. 
 To cycle through the pages use the NEXT button. 
@@ -370,7 +371,7 @@ To cycle through the pages use the NEXT button.
   ```
   
 - All numbers are in hex.
-- The `00` are the last two nibbles of the sequence number of the telegram.
+- The initial `00` are the last two nibbles of the sequence number of the telegram.
 - The next character is the _tag_; it is either `T` or `R` 
   for a telegram captured on the TX or RX line. 
 - After this "meta" data comes a space.
@@ -399,7 +400,7 @@ any character (e.g. a space or CR/enter) over the serial-over-USB line towards
 OSPprobe. This is what the Wireshark (extcap) does.
 
 - Any character sent from the PC to OSPprobe is ignored by OSPprobe, 
-  however it does switch mode to USB Serial. 
+  except that OSPprobe switches mode to USB Serial. 
   
 - The format over USB is as follows
 
@@ -408,9 +409,9 @@ OSPprobe. This is what the Wireshark (extcap) does.
   ```
   
 - Also here, all numbers are in hex.
-- The first 8 nibbles form the time stamp in µs.
+- The first 8 nibbles (here `25E3C7C7`) form the time stamp in µs.
 - Then comes a space, which changes in a `+` when sequence numbers were skipped.
-- The next 4 nibbles are the lower nibbles of the sequence number.
+- The next 4 nibbles (here `BCA7`) are the lower nibbles of the sequence number.
 - Next is the tag, also here `T`, `R`, `t`, or `r` with the same meaning
   as in Telegrams mode.
 - If the _tag_ is `t` or `r` (lowercase) this indicates a decoding 
@@ -418,7 +419,7 @@ OSPprobe. This is what the Wireshark (extcap) does.
   (see `manc.h` for values and meaning). Eight nibbles is overkill, but this
   matches the length of the shortest allowed telegram, hopefully causing less
   anomalies in further processing.
-- Then up two twelve bytes in hex nibbles (no spaces).
+- Then up two twelve bytes in hex nibbles (no spaces), here `A00BCF01FF000002220111AA`.
 - The line is terminated with a linefeed (character 10).
 - See the next section for how to use Wireshark to process the USB data.
 
@@ -456,7 +457,7 @@ Wireshark creates the below tree (blue).
 The location `c:\Programs` is free to chose.
 The red boxes are the three plugins.
 They will be added by the scripts in `ospprobe_wireshark` (green). 
-The install needs Python (green). 
+The install needs Python (also green). 
 After installation the green parts are no longer needed.
 We believe it is possible to zip the (blue) tree for distribution, 
 but the zip file is 90MB so too big for email.
@@ -536,7 +537,7 @@ Done installing python for wireshark extcap
 
 - The first time, we have to select the COM port for this capture device.
   The OSPprobe tool publishes itself as `USB Serial Device`.
-  If OSPprobe is plugged in select e.g. `COM9: USB Serial Device (COM9)`.
+  If OSPprobe is plugged in select e.g. `COM29: USB Serial Device (COM29)`.
   If no OSPprobe is plugged in, or for a quick test/demo, select
   `COMx: spoofed telegrams`.
   
@@ -545,7 +546,7 @@ Done installing python for wireshark extcap
   of `OSP telegram: ospprobe`.
 
 - Wireshark will now pop-up its main interface showing captured telegrams.
-  Wireshark doesn't know OSP telegrams, it refers to "packets".
+  Wireshark doesn't know the OSP term telegrams, it refers to "packets".
 
   ![Capturing with Wireshark](extras/wireshark-capture.png)
   
@@ -565,7 +566,7 @@ Done installing python for wireshark extcap
 ### Packet list
 
 - Every line/row in the "Packet list" (main pane) is a telegram 
-  (either a transmitted command or a response).
+  (either a transmitted command or a received response).
 - The first column ("No") shows the Wireshark index ("number") of the telegram.
 - The "Time" column shows the time of capture (in seconds). 
   The "Deltatime" column shows how much time expired since the previous line/telegram.
@@ -583,7 +584,7 @@ Done installing python for wireshark extcap
   -	Green for received responses.
   -	Red for telegrams with errors (none here).
   -	Gray for a reset telegram (marker for the beginning).
-- On the right, left of the scrollbar, we see a condensed representation (minimap) of the pacaket list.
+- On the right, left of the scrollbar, we see a condensed representation (minimap) of the packet list.
 - At the bottom left of the screen (Packet details), we see the dissection of the selected telegram.
   On the right (Packet bytes) we see the raw telegram bytes, highlighted in blue is the 
   field selected in the Packet details.
@@ -732,10 +733,13 @@ OSPprobe was first made as breadboard.
 ![OSPprobe](extras/breadboard.jpg)
 
 The breadboard has these schematics.
+The only must have components are the ESP32S3, the level shifter, and some from of ERNI connections.
+The OLED, three buttons and two indicator LEDs are optional.
 
 ![OSPprobe schematics](extras/OSPprobe-schematics.drawio.png)
 
-A component layout sketch is as follows.
+The following image shows a skecth of the PCB layout.
+OLED is at the front, ESP32S3 at the back.
 
 ![OSPprobe PCB layout](extras/OSPprobe-layout.drawio.png)
 

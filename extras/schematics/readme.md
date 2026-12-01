@@ -49,6 +49,11 @@ Arduino OSP evaluation kit are available here.
   
   ![SAIDSense](SAIDSense_v2.png)
 
+- **SAIDtouch**
+  [v6](SAIDtouch_v6.pdf)
+  
+  ![SAIDtouch](SAIDtouch_v6.png)
+
 - **OSPprobe**
   [v3](OSPprobe_v3.pdf) (needs patch)
   
